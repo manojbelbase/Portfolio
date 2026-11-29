@@ -1,0 +1,23 @@
+# Manoj Belbase — Full Stack Developer
+
+> Full stack developer in Nepal building end-to-end web applications, APIs, dashboards, and UI systems with Next.js, React, TypeScript, Nest.js, Express.js, and PostgreSQL.
+
+## Links
+- Portfolio: https://www.manojbelbase.com.np
+- Sitemap: https://www.manojbelbase.com.np/sitemap.xml
+- GitHub: https://github.com/Manojbelbase
+- LinkedIn: https://www.linkedin.com/in/manojbelbasay/
+- Medium: https://medium.com/@manojbelbase
+- npm: https://www.npmjs.com/~manojbelbase
+
+## Featured Work
+- DodgeVPN: https://dodgevpn.com/
+- SimplePatro: https://www.simplepatro.com/
+- ScheduleMate AI: https://schedulemateai.vercel.app/
+- Jiban Multi Agro: https://www.jibanmultiagro.com.np/
+- CaseoPro: https://caseopro.vercel.app/
+- Nisan Education Hub: https://nisaneducationhub.vercel.app/
+
+## Open-Source npm Packages
+- miti-pariwartan: https://www.npmjs.com/package/miti-pariwartan
+- ai-response-parser: https://www.npmjs.com/package/ai-response-parser

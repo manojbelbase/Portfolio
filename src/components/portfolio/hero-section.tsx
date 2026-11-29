@@ -8,14 +8,14 @@ export default function HeroSection() {
   return (
     <section>
       <TiltGlowImage
-        src="/banner.png"
+        src="/banner.webp"
         alt="Manoj Belbase banner"
         className="aspect-[16/6] w-full rounded-lg sm:aspect-[1440/500] lg:aspect-[1440/430]"
       />
       <div className="relative ml-5 -mt-10 hidden md:block">
         <div data-profile-photo className="h-16 w-16 overflow-hidden rounded-lg bg-[#1a1a1a] ring-[var(--background)] border border-gray-100 transition-opacity duration-150 motion-reduce:transition-none dark:border-gray-600">
           <Image
-            src="/profile-cropped.png"
+            src="/profile-cropped.webp"
             alt="Manoj Belbase"
             width={64}
             height={64}

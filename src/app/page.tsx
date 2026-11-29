@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { getNpmDownloads } from "@/lib/npm";
-import { npmPackages } from "@/data/portfolio-data";
+import { npmPackages, workItems } from "@/data/portfolio-data";
 import {
   AchievementSection,
   ContactFooter,
@@ -36,9 +36,23 @@ const structuredData = {
       "@id": `${site.url}/#person`,
       name: site.name,
       url: site.url,
-      image: `${site.url}/profile-cropped.png`,
+      image: `${site.url}/profile-cropped.webp`,
       jobTitle: "Full Stack Developer",
       description: site.description,
+      homeLocation: {
+        "@type": "Country",
+        name: "Nepal",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Route2Uni International Group",
+        url: "https://route2unigroup.com",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Butwal Kalika Campus",
+        url: "https://btlkalikacampus.edu.np/",
+      },
       sameAs: site.profiles,
       knowsAbout: [
         "Next.js",
@@ -52,13 +66,52 @@ const structuredData = {
       ],
     },
     {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#person` },
+    },
+    {
       "@type": "ProfilePage",
       "@id": `${site.url}/#profile`,
       url: site.url,
       name: site.title,
       description: site.description,
       inLanguage: "en",
+      isPartOf: { "@id": `${site.url}/#website` },
       mainEntity: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "ItemList",
+      name: "Featured Projects & Open-Source Packages by Manoj Belbase",
+      itemListElement: [
+        ...workItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: item.title,
+            description: item.description,
+            url: item.href,
+            creator: { "@id": `${site.url}/#person` },
+          },
+        })),
+        ...npmPackages.map((pkg, index) => ({
+          "@type": "ListItem",
+          position: workItems.length + index + 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: pkg.name,
+            description: pkg.description,
+            url: pkg.href,
+            programmingLanguage: "TypeScript",
+            author: { "@id": `${site.url}/#person` },
+          },
+        })),
+      ],
     },
   ],
 };

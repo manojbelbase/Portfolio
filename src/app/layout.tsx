@@ -16,6 +16,7 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: site.title,
   description: site.description,
+  keywords: [...site.keywords],
   metadataBase: new URL(site.url),
   authors: [{ name: site.name, url: site.url }],
   icons: {
@@ -35,6 +36,17 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     images: [{ url: "/opengraph-image", alt: site.title }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
