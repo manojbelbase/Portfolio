@@ -6,7 +6,7 @@ import { TextMorph } from "torph/react";
 import { cn } from "@/lib/utils";
 
 const TECHS = [
-  { name: "Next.js", logo: "/nextjs-favicon.png" },
+  { name: "Next.js", logo: "/nextjs-favicon.webp" },
   { name: "React.js", logo: "/react-logo.svg" },
   { name: "TypeScript", logo: "/typescript-logo.svg" },
   { name: "Express.js", logo: "/express-logo.svg", darkInvert: true },

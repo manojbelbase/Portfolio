@@ -68,7 +68,7 @@ const TECH_BADGE = "bg-white ring-1 ring-black/10 dark:bg-white/10 dark:ring-whi
 /** The tech marks already shipped in `public/`, same set the hero cycles through. */
 export const TECH_LOGOS: readonly IconTextMorphItem[] = [
   { label: "React.js", logoSrc: "/react-logo.svg", badgeClassName: TECH_BADGE },
-  { label: "Next.js", logoSrc: "/nextjs-favicon.png", badgeClassName: TECH_BADGE },
+  { label: "Next.js", logoSrc: "/nextjs-favicon.webp", badgeClassName: TECH_BADGE },
   {
     label: "TypeScript",
     logoSrc: "/typescript-logo.svg",

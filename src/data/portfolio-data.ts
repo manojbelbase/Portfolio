@@ -11,6 +11,7 @@ export const workItems: WorkItem[] = [
   { title: "DodgeVPN", note: "Secure VPN service", description: "A secure and reliable VPN service with online privacy, data encryption, and unrestricted internet access.", href: "https://dodgevpn.com/", image: "/dodgevpn-preview.webp", logo: "/dodgevpn-logo.ico" },
   { title: "SimplePatro", note: "Minimal Nepali calendar", description: "An ad-free Nepali Patro (Bikram Sambat) with tithi, events, and a clean everyday interface on web, iOS, and Android.", href: "https://www.simplepatro.com/", logo: "/simplepatro-logo.ico" },
   { title: "ScheduleMate AI", note: "AI scheduling assistant", description: "Plans and manages calendar events through natural language.", href: "https://schedulemateai.vercel.app/", image: "/schedulemate-preview.webp", logo: "/schedulemate-logo.ico" },
+  { title: "Nisan Education Hub", note: "EPS-TOPIK Korean language institute", description: "An SEO-optimized Next.js website for Nisan Education Hub Pvt. Ltd. (Salik Sir Korean) in Butwal featuring EPS-TOPIK programs, 760+ free YouTube lessons, and UBT app showcase.", href: "https://nisaneducationhub.vercel.app/", image: "/nisaneducationhub.webp", logo: "/nisaneducationhub-logo.webp" },
   { title: "Jiban Multi Agro", note: "Agriculture ecommerce & services", description: "An ecommerce and services website for fruit saplings, field visits, soil testing, and agricultural support.", href: "https://www.jibanmultiagro.com.np/", image: "/jibanmultiagro-preview.webp", logo: "/jibanmultiagro-logo.ico" },
   { title: "CaseoPro", note: "iGaming & digital marketing platform", description: "A powerful and scalable iGaming and digital marketing platform offering smart strategies, engaging user experiences, and tools that help gaming brands grow.", href: "https://caseopro.vercel.app/", image: "/caseopro-preview.webp", logo: "/caseopro-logo.svg" },
 ];
@@ -79,7 +80,7 @@ export const experience: ExperienceItem[] = [
     role: "Full Stack Developer",
     company: "Web Studio Nepal",
     href: "https://webstudionepal.com/",
-    logo: "/webstudionepal-logo.png",
+    logo: "/webstudionepal-logo.webp",
     description: "Built end-to-end ecommerce platforms and SEO-friendly web applications for businesses across different industries, handling frontend interfaces, backend APIs, and performance.",
   },
 ];
