@@ -31,11 +31,10 @@ type TiltGlowImageProps = {
   maxTilt?: number;
 };
 
-export function TiltGlowImage({ src, alt, className, maxTilt = 7 }: TiltGlowImageProps) {
+export function TiltGlowImage({ src, alt, className, maxTilt = 2.5 }: TiltGlowImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLSpanElement>(null);
-  const lensRef = useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = useState(false);
   const [motionStatus, setMotionStatus] = useState("idle");
   const enableMotionRef = useRef<(() => Promise<void>) | null>(null);
@@ -50,8 +49,7 @@ export function TiltGlowImage({ src, alt, className, maxTilt = 7 }: TiltGlowImag
     const container = containerRef.current;
     const inner = innerRef.current;
     const glare = glareRef.current;
-    const lens = lensRef.current;
-    if (!container || !inner || !glare || !lens) return;
+    if (!container || !inner || !glare) return;
 
     const target = { x: 0.5, y: 0.5, active: 0 };
     const current = { x: 0.5, y: 0.5, active: 0 };
@@ -139,37 +137,20 @@ export function TiltGlowImage({ src, alt, className, maxTilt = 7 }: TiltGlowImag
     }
 
     const tick = () => {
-      current.x += (target.x - current.x) * 0.12;
-      current.y += (target.y - current.y) * 0.12;
-      current.active += (target.active - current.active) * 0.14;
+      current.x += (target.x - current.x) * 0.08;
+      current.y += (target.y - current.y) * 0.08;
+      current.active += (target.active - current.active) * 0.1;
 
       const rx = (0.5 - current.y) * maxTilt * 2 * current.active;
       const ry = (current.x - 0.5) * maxTilt * 2 * current.active;
       inner.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(
         2,
-      )}deg) scale(${(1 + current.active * 0.1).toFixed(3)})`;
+      )}deg) scale(${(1 + current.active * 0.02).toFixed(3)})`;
 
       glare.style.opacity = current.active.toFixed(2);
       const lightPosition = `${(current.x * 100).toFixed(1)}% ${(current.y * 100).toFixed(1)}%`;
-      // A diffuse halo with a soft ripple edge, eased behind the pointer.
-      glare.style.background = `radial-gradient(circle 110px at ${lightPosition}, rgba(255,255,255,.15) 0%, rgba(190,220,255,.07) 38%, transparent 75%), radial-gradient(circle 80px at ${lightPosition}, transparent 42%, rgba(215,235,255,.01) 58%, rgba(215,235,255,.035) 72%, rgba(215,235,255,.01) 88%, transparent 100%)`;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      const x = current.x * width;
-      const y = current.y * height;
-      const radius = 72;
-      const zoom = 1.4;
-      // Match object-cover before magnifying, preserving the image's aspect ratio.
-      const img = inner.querySelector("img");
-      if (img?.naturalWidth && img.naturalHeight) {
-        const cover = Math.max(width / img.naturalWidth, height / img.naturalHeight);
-        const imageWidth = img.naturalWidth * cover;
-        const imageHeight = img.naturalHeight * cover;
-        lens.style.backgroundSize = `${imageWidth * zoom}px ${imageHeight * zoom}px`;
-        lens.style.backgroundPosition = `${radius - (x + (imageWidth - width) / 2) * zoom}px ${radius - (y + (imageHeight - height) / 2) * zoom}px`;
-      }
-      lens.style.transform = `translate(${x - radius}px, ${y - radius}px)`;
-      lens.style.opacity = current.active.toFixed(2);
+      // One soft, wide spotlight eased behind the pointer.
+      glare.style.background = `radial-gradient(600px circle at ${lightPosition}, rgba(255,255,255,.10), transparent 40%)`;
 
       raf = requestAnimationFrame(tick);
     };
@@ -210,7 +191,7 @@ export function TiltGlowImage({ src, alt, className, maxTilt = 7 }: TiltGlowImag
       ref={containerRef}
       className={cn(
         "group relative isolate overflow-hidden bg-neutral-100 transition-shadow duration-500 dark:bg-neutral-900",
-        hovered && !reduced && "shadow-[0_20px_70px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/25",
+        hovered && !reduced && "shadow-[0_8px_30px_-12px_rgba(0,0,0,0.4)] ring-1 ring-[var(--primary)]/30",
         className,
       )}
     >
@@ -224,23 +205,7 @@ export function TiltGlowImage({ src, alt, className, maxTilt = 7 }: TiltGlowImag
           draggable={false}
           className="size-full object-cover"
         />
-        {/* soft color-grade that lifts on hover */}
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 bg-gradient-to-tr from-indigo-500/0 via-transparent to-amber-200/0 transition-all duration-700",
-            hovered && !reduced && "from-indigo-500/15 to-amber-200/15",
-          )}
-        />
       </div>
-
-      {/* softly feathered magnifying bubble */}
-      <span
-        ref={lensRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 size-36 rounded-full bg-no-repeat opacity-0 [mask-image:radial-gradient(circle,black_55%,transparent_72%)]"
-        style={{ backgroundImage: `url(${JSON.stringify(src)})` }}
-      />
 
       {/* soft cursor-following light ripple */}
       <span
