@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { getNpmDownloads } from "@/lib/npm";
-import { npmPackages, workItems } from "@/data/portfolio-data";
+import { getOpenVsxDownloads, getVsCodeInstalls } from "@/lib/vscode";
+import { npmPackages, vscodeExtensions, workItems } from "@/data/portfolio-data";
 import {
   AchievementSection,
   ContactFooter,
@@ -111,13 +112,30 @@ const structuredData = {
             author: { "@id": `${site.url}/#person` },
           },
         })),
+        ...vscodeExtensions.map((ext, index) => ({
+          "@type": "ListItem",
+          position: workItems.length + npmPackages.length + index + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: ext.name,
+            description: ext.description,
+            url: ext.href,
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Visual Studio Code",
+            author: { "@id": `${site.url}/#person` },
+          },
+        })),
       ],
     },
   ],
 };
 
 export default async function Home() {
-  const npmDownloads = await getNpmDownloads(npmPackages.map((pkg) => pkg.name));
+  const [npmDownloads, vscodeInstalls, openVsxDownloads] = await Promise.all([
+    getNpmDownloads(npmPackages.map((pkg) => pkg.name)),
+    getVsCodeInstalls(vscodeExtensions.map((ext) => ext.id)),
+    getOpenVsxDownloads(vscodeExtensions.flatMap((ext) => (ext.openVsxHref ? [ext.openVsxHref] : []))),
+  ]);
 
   return (
     <div id="top" className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
@@ -128,7 +146,11 @@ export default async function Home() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-[760px] px-3 pb-5 sm:pb-10 pt-1 sm:px-6">
         <HeroSection />
-        <ProjectsSection npmDownloads={npmDownloads} />
+        <ProjectsSection
+          npmDownloads={npmDownloads}
+          vscodeInstalls={vscodeInstalls}
+          openVsxDownloads={openVsxDownloads}
+        />
         <ExperienceSection />
         <AchievementSection />
         <EducationSection />

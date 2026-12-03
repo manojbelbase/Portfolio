@@ -13,6 +13,16 @@ export interface NpmPackage {
   description: string;
 }
 
+export interface VsCodeExtension {
+  name: string;
+  /** Marketplace item id, e.g. "Publisher.extension". */
+  id: string;
+  href: string;
+  /** Optional Open VSX listing (Cursor, Windsurf, VSCodium, etc.). */
+  openVsxHref?: string;
+  description: string;
+}
+
 export interface ExperienceProject {
   name: string;
   logo: string;

@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ChevronsDown, Download } from "lucide-react";
+import { ArrowUpRight, ChevronsDown, Download } from "lucide-react";
 import { TextMorph } from "torph/react";
-import { workItems, npmPackages } from "@/data/portfolio-data";
+import { workItems, npmPackages, vscodeExtensions } from "@/data/portfolio-data";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { TextHoverCard } from "@/components/ui/text-hover-card";
 import { cn } from "@/lib/utils";
@@ -38,8 +38,12 @@ function MorphText({ show, delay = 0, children }: { show: boolean; delay?: numbe
 
 export default function ProjectsSection({
   npmDownloads = {},
+  vscodeInstalls = {},
+  openVsxDownloads = {},
 }: {
   npmDownloads?: Record<string, number>;
+  vscodeInstalls?: Record<string, number>;
+  openVsxDownloads?: Record<string, number>;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [hintDone, setHintDone] = useState(false);
@@ -126,6 +130,68 @@ export default function ProjectsSection({
                     {pkg.name}
                   </TextHoverCard>
                   {pkgIndex < npmPackages.length - 1 && (
+                    <span className="text-[var(--muted)]">, </span>
+                  )}
+                </span>
+              );
+            })}
+          </span>
+        </div>
+        <div className="group flex items-center gap-2 sm:gap-3 py-1 text-[15px] text-[var(--muted)]">
+          <span className="relative inline-flex h-5 w-5 items-center justify-center overflow-hidden rounded-sm bg-[var(--primary-soft)] text-[10px] font-medium text-[var(--primary)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
+            <Image src="/vscode-logo.png" alt="VS Code" width={20} height={20} className="h-full w-full object-contain p-0.5" />
+          </span>
+          <span className="relative">
+            <span className="font-medium text-sm sm:text-base text-[var(--foreground)]">
+              {vscodeExtensions.length > 1 ? "VS Code extensions" : "VS Code extension"}
+            </span>
+            <span className="text-[var(--muted)]"> - </span>
+            {vscodeExtensions.map((ext, extIndex) => {
+              const installs = vscodeInstalls[ext.id];
+              const vsxDownloads = ext.openVsxHref ? openVsxDownloads[ext.openVsxHref] : undefined;
+              return (
+                <span key={ext.id}>
+                  <TextHoverCard
+                    href={ext.href}
+                    title={ext.name}
+                    description={ext.description}
+                    meta={
+                      installs || ext.openVsxHref ? (
+                        <span className="flex w-full flex-col gap-1">
+                          {/* Each store's own figure, exactly as shown on its page; never summed. */}
+                          {installs ? (
+                            <span className="flex items-center gap-1">
+                              <Download size={11} strokeWidth={2} aria-hidden="true" />
+                              {formatDownloads(installs)} installs
+                              <span className="ml-auto">VS Code Marketplace</span>
+                            </span>
+                          ) : null}
+                          {ext.openVsxHref ? (
+                            <span className="flex items-center gap-1">
+                              {vsxDownloads ? (
+                                <>
+                                  <Download size={11} strokeWidth={2} aria-hidden="true" />
+                                  {formatDownloads(vsxDownloads)} downloads
+                                </>
+                              ) : null}
+                              <a
+                                href={ext.openVsxHref}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="ml-auto inline-flex items-center gap-0.5 font-medium text-[var(--foreground)] underline decoration-[var(--border)] underline-offset-2 transition hover:text-[var(--primary)] hover:decoration-[var(--primary)]"
+                              >
+                                Open VSX
+                                <ArrowUpRight size={11} strokeWidth={2} aria-hidden="true" />
+                              </a>
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : undefined
+                    }
+                  >
+                    {ext.name}
+                  </TextHoverCard>
+                  {extIndex < vscodeExtensions.length - 1 && (
                     <span className="text-[var(--muted)]">, </span>
                   )}
                 </span>
