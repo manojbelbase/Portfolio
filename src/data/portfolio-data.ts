@@ -3,6 +3,7 @@ import type {
   ExperienceItem,
   NpmPackage,
   TechStackGroup,
+  VsCodeExtension,
   WorkItem,
   WritingItem,
 } from "@/types";
@@ -19,6 +20,10 @@ export const workItems: WorkItem[] = [
 export const npmPackages: NpmPackage[] = [
   { name: "miti-pariwartan", href: "https://www.npmjs.com/package/miti-pariwartan", description: "Lightweight offline Nepali Bikram Sambat ↔ AD date converter." },
   { name: "ai-response-parser", href: "https://www.npmjs.com/package/ai-response-parser", description: "React component to render AI responses with markdown + code highlight." },
+];
+
+export const vscodeExtensions: VsCodeExtension[] = [
+  { name: "Committor", id: "ManojBelbase.committor", href: "https://marketplace.visualstudio.com/items?itemName=ManojBelbase.committor", openVsxHref: "https://open-vsx.org/extension/manojbelbase/committor", description: "AI that writes your Git commits: meaningful, conventional commit messages from staged changes using GPT-4o, Gemini, DeepSeek, and more." },
 ];
 
 export const techStackGroups: TechStackGroup[] = [
