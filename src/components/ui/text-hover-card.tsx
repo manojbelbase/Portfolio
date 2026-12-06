@@ -61,7 +61,7 @@ export function TextHoverCard({
                 },
               }}
               exit={{ opacity: 0, y: 20, scale: 0.6 }}
-              className="w-52 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2.5 text-left text-xs font-normal leading-5 text-[var(--muted)]"
+              className="w-64 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2.5 text-left text-xs font-normal leading-5 text-[var(--muted)]"
             >
               <span className="mb-0.5 block font-medium text-[var(--foreground)]">{title}</span>
               {description}

@@ -94,7 +94,7 @@ export default function ContactFooter() {
         <span className="inline-flex items-center gap-1 align-baseline">
           <a
             href={`mailto:${EMAIL}`}
-            className="text-[var(--foreground)] transition hover:text-[var(--primary)]"
+            className="text-[var(--foreground)] transition hover:text-[var(--primary)] font-medium"
           >
             {EMAIL}
           </a>
