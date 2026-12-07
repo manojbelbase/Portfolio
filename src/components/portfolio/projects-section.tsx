@@ -150,11 +150,13 @@ export default function ProjectsSection({
               const installs = vscodeInstalls[ext.id];
               const vsxDownloads = ext.openVsxHref ? openVsxDownloads[ext.openVsxHref] : undefined;
               return (
-                <span key={ext.id}>
+                <span key={ext.id} className="relative">
                   <TextHoverCard
                     href={ext.href}
                     title={ext.name}
                     description={ext.description}
+                  
+                  
                     meta={
                       installs || ext.openVsxHref ? (
                         <span className="flex w-full flex-col gap-1">
