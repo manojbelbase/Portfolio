@@ -61,7 +61,7 @@ export default function HeroSection() {
             .
           </p>
           <p>
-            From responsive interfaces and reusable UI systems to scalable{" "}
+            From responsive interfaces and  <strong> reusable UI</strong> systems to scalable{" "}
             <strong>backend services</strong> and <strong>LLM integrations</strong>, I ship
             practical software built to maintain and scale.
           </p>
