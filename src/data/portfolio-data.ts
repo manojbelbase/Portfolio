@@ -9,12 +9,95 @@ import type {
 } from "@/types";
 
 export const workItems: WorkItem[] = [
-  { title: "DodgeVPN", note: "Secure VPN service", description: "A secure and reliable VPN service with online privacy, data encryption, and unrestricted internet access.", href: "https://dodgevpn.com/", image: "/dodgevpn-preview.webp", logo: "/dodgevpn-logo.ico" },
-  { title: "SimplePatro", note: "Minimal Nepali calendar", description: "An ad-free Nepali Patro (Bikram Sambat) with tithi, events, and a clean everyday interface on web, iOS, and Android.", href: "https://www.simplepatro.com/", logo: "/simplepatro-logo.ico" },
-  { title: "ScheduleMate AI", note: "AI scheduling assistant", description: "Plans and manages calendar events through natural language.", href: "https://schedulemateai.vercel.app/", image: "/schedulemate-preview.webp", logo: "/schedulemate-logo.ico" },
-  { title: "Nisan Education Hub", note: "EPS-TOPIK Korean language institute", description: "An SEO-optimized Next.js website for Nisan Education Hub Pvt. Ltd. (Salik Sir Korean) in Butwal featuring EPS-TOPIK programs, 760+ free YouTube lessons, and UBT app showcase.", href: "https://nisaneducationhub.vercel.app/", image: "/nisaneducationhub.webp", logo: "/nisaneducationhub-logo.webp" },
-  { title: "Jiban Multi Agro", note: "Agriculture ecommerce & services", description: "An ecommerce and services website for fruit saplings, field visits, soil testing, and agricultural support.", href: "https://www.jibanmultiagro.com.np/", image: "/jibanmultiagro-preview.webp", logo: "/jibanmultiagro-logo.ico" },
-  { title: "CaseoPro", note: "iGaming & digital marketing platform", description: "A powerful and scalable iGaming and digital marketing platform offering smart strategies, engaging user experiences, and tools that help gaming brands grow.", href: "https://caseopro.vercel.app/", image: "/caseopro-preview.webp", logo: "/caseopro-logo.svg" },
+ 
+  {
+    title: "DodgeVPN",
+    note: "Secure VPN service",
+    description:
+      "Built the full website for DodgeVPN, a privacy-focused VPN service, while working at Web Studio Nepal.",
+    category: "company",
+    featured: true,
+    attribution: "at Web Studio Nepal",
+    highlights: [
+      "Built complete website pages covering VPN features, online privacy, data encryption, and unrestricted access.",
+      "Focused on responsive design, clean visual hierarchy, and fast load performance across devices.",
+    ],
+    href: "https://dodgevpn.com/",
+    image: "/dodgevpn-preview.webp",
+    logo: "/dodgevpn-logo.ico",
+  },
+   {
+    title: "SimplePatro",
+    note: "Nepali calendar landing page",
+    description:
+      "Built the landing page for SimplePatro, an ad-free Nepali (Bikram Sambat) calendar with tithi and events, while working at BlackTech.",
+    category: "company",
+    featured: true,
+    attribution: "at BlackTech",
+    highlights: [
+      "Translated product messaging into a clean, responsive landing page showcasing the web, iOS, and Android apps.",
+      "Refined UI polish, layout responsiveness, and performance alongside the BlackTech team.",
+    ],
+    href: "https://www.simplepatro.com/",
+    logo: "/simplepatro-logo.ico",
+  },
+  {
+    title: "ScheduleMate AI",
+    note: "AI scheduling assistant",
+    description:
+      "Built end-to-end as a solo full-stack web application that plans and manages calendar events through natural language.",
+    category: "personal",
+    featured: true,
+    highlights: [
+      "Owned the entire product solo — frontend UI, backend APIs, and natural-language scheduling workflow.",
+      "Designed a streamlined conversational interface for creating, organizing, and managing calendar events.",
+    ],
+    href: "https://schedulemateai.vercel.app/",
+    image: "/schedulemate-preview.webp",
+    logo: "/schedulemate-logo.ico",
+  },
+  {
+    title: "Nisan Education Hub",
+    note: "EPS-TOPIK Korean language institute",
+    description:
+      "Designed and built an SEO-optimized Next.js website solo for Nisan Education Hub Pvt. Ltd. (Salik Sir Korean) in Butwal.",
+    category: "client",
+    highlights: [
+      "Built responsive course, lesson, and resource pages with clean navigation and mobile-first layouts.",
+      "Implemented technical SEO, fast page loads, and clear inquiry flows for prospective students.",
+    ],
+    href: "https://nisaneducationhub.vercel.app/",
+    image: "/nisaneducationhub.webp",
+    logo: "/nisaneducationhub-logo.webp",
+  },
+  {
+    title: "Jiban Multi Agro",
+    note: "Agriculture ecommerce & services",
+    description:
+      "Built end-to-end as a full-stack ecommerce and agricultural services platform for fruit saplings, field visits, soil testing, and farmer support.",
+    category: "client",
+    highlights: [
+      "Engineered both the customer-facing storefront and backend workflows for products and agricultural services.",
+      "Delivered a responsive, accessible experience tailored for agricultural customers across devices.",
+    ],
+    href: "https://www.jibanmultiagro.com.np/",
+    image: "/jibanmultiagro-preview.webp",
+    logo: "/jibanmultiagro-logo.ico",
+  },
+  {
+    title: "CaseoPro",
+    note: "iGaming & digital marketing platform",
+    description:
+      "Built end-to-end as a full-stack web platform with a CMS for an iGaming and digital marketing agency.",
+    category: "client",
+    highlights: [
+      "Developed end-to-end frontend pages and backend CMS workflows so the team can manage content independently.",
+      "Built responsive, scalable marketing pages focused on fast performance and clear lead capture.",
+    ],
+    href: "https://caseopro.vercel.app/",
+    image: "/caseopro-preview.webp",
+    logo: "/caseopro-logo.svg",
+  },
 ];
 
 export const npmPackages: NpmPackage[] = [

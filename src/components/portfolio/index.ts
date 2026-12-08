@@ -1,6 +1,7 @@
 export { default as SiteHeader } from "./site-header";
 export { default as HeroSection } from "./hero-section";
 export { default as ProjectsSection } from "./projects-section";
+export { default as ProjectsArchive } from "./projects-archive";
 export { default as ExperienceSection } from "./experience-section";
 export { default as AchievementSection } from "./achievement-section";
 export { default as EducationSection } from "./education-section";

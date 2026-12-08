@@ -1,40 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronsDown, Download } from "lucide-react";
-import { TextMorph } from "torph/react";
+import Link from "next/link";
+import { ArrowUpRight, Download } from "lucide-react";
 import { workItems, npmPackages, vscodeExtensions } from "@/data/portfolio-data";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { TextHoverCard } from "@/components/ui/text-hover-card";
-import { cn } from "@/lib/utils";
+import { formatDownloads } from "@/lib/utils";
 import SectionHeading from "./section-heading";
 
-const VISIBLE_COUNT = 3;
-
-function formatDownloads(count: number) {
-  if (count < 1000) return String(count);
-  const value = count / 1000;
-  return `${value >= 10 ? Math.round(value) : value.toFixed(1).replace(/\.0$/, "")}k`;
-}
-
-function MorphText({ show, delay = 0, children }: { show: boolean; delay?: number; children: string }) {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (!show || ready) return;
-    const id = window.setTimeout(() => setReady(true), 60 + delay);
-    return () => window.clearTimeout(id);
-  }, [show, ready, delay]);
-
-  if (!show) return <>{children}</>;
-
-  return (
-    <TextMorph duration={450} respectReducedMotion>
-      {ready ? children : ""}
-    </TextMorph>
-  );
-}
+const MAX_INLINE_OPEN_SOURCE = 3;
 
 export default function ProjectsSection({
   npmDownloads = {},
@@ -45,18 +20,31 @@ export default function ProjectsSection({
   vscodeInstalls?: Record<string, number>;
   openVsxDownloads?: Record<string, number>;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const [hintDone, setHintDone] = useState(false);
-  const visibleItems = expanded ? workItems : workItems.slice(0, VISIBLE_COUNT);
+  const featured = workItems.filter((item) => item.featured);
+  const visibleItems = featured.length > 0 ? featured : workItems.slice(0, 3);
+  const totalCount = workItems.length + npmPackages.length + vscodeExtensions.length;
+  const visibleNpmPackages = npmPackages.slice(0, MAX_INLINE_OPEN_SOURCE);
+  const visibleVsCodeExtensions = vscodeExtensions.slice(0, MAX_INLINE_OPEN_SOURCE);
 
   return (
     <section id="work" className="mt-4 sm:mt-6 scroll-mt-6">
-      <SectionHeading>Projects</SectionHeading>
-      <div className="space-y-1.5 sm:space-y-2" key={expanded ? "all" : "top"}>
-        {visibleItems.map((item, i) => {
-          const isNew = expanded && i >= VISIBLE_COUNT;
-          const morphDelay = isNew ? (i - VISIBLE_COUNT) * 120 : 0;
-          return (
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <SectionHeading className="mb-0">Projects</SectionHeading>
+        <Link
+          href="/projects"
+          className="group inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.08em] text-[var(--muted)] transition hover:text-[var(--primary)]"
+        >
+          All ({totalCount})
+          <ArrowUpRight
+            size={13}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
+      </div>
+      <div className="space-y-1.5 sm:space-y-2">
+        {visibleItems.map((item) => (
           <div
             key={item.title}
             className="group flex items-center gap-2 sm:gap-3 py-1 text-[15px] text-[var(--muted)]"
@@ -77,32 +65,27 @@ export default function ProjectsSection({
                     imageSrc={item.image}
                     width={280}
                     height={160}
-                    className="font-medium text-sm sm:text-base text-[var(--foreground)]  decoration-[var(--primary)] decoration-1 transition hover:text-[var(--primary)]"
-                >
-                  <MorphText show={isNew} delay={morphDelay}>{item.title}</MorphText>
-                </LinkPreview>
+                    className="font-medium text-sm sm:text-base text-[var(--foreground)] decoration-[var(--primary)] decoration-1 transition hover:text-[var(--primary)]"
+                  >
+                    {item.title}
+                  </LinkPreview>
                 ) : (
                   <LinkPreview
                     url={item.href}
                     width={280}
                     height={160}
-                    className="font-medium text-sm sm:text-base text-[var(--foreground)]  decoration-[var(--primary)] decoration-1 underline-offset-4 transition hover:text-[var(--primary)]"
+                    className="font-medium text-sm sm:text-base text-[var(--foreground)] decoration-[var(--primary)] decoration-1 underline-offset-4 transition hover:text-[var(--primary)]"
                   >
-                    <MorphText show={isNew} delay={morphDelay}>{item.title}</MorphText>
+                    {item.title}
                   </LinkPreview>
                 )
               ) : (
-                <span className="font-medium text-[var(--foreground)]">
-                  <MorphText show={isNew} delay={morphDelay}>{item.title}</MorphText>
-                </span>
+                <span className="font-medium text-[var(--foreground)]">{item.title}</span>
               )}
-              <span className="text-[var(--muted)]">
-                <MorphText show={isNew} delay={morphDelay + 150}>{` - ${item.note}`}</MorphText>
-              </span>
+              <span className="text-[var(--muted)]">{` - ${item.note}`}</span>
             </span>
           </div>
-          );
-        })}
+        ))}
         <div className="group flex items-center gap-2 sm:gap-3 py-1 text-[15px] text-[var(--muted)]">
           <span className="relative inline-flex h-5 w-5 items-center justify-center overflow-hidden rounded-sm bg-[var(--primary-soft)] text-[10px] font-medium text-[var(--primary)] transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
             <Image src="/npm-logo.svg" alt="npm" width={20} height={20} className="h-full w-full object-contain" />
@@ -110,7 +93,7 @@ export default function ProjectsSection({
           <span className="relative">
             <span className="font-medium text-sm sm:text-base text-[var(--foreground)]">npm packages</span>
             <span className="text-[var(--muted)]"> - </span>
-            {npmPackages.map((pkg, pkgIndex) => {
+            {visibleNpmPackages.map((pkg, pkgIndex) => {
               const downloads = npmDownloads[pkg.name];
               return (
                 <span key={pkg.name}>
@@ -129,12 +112,23 @@ export default function ProjectsSection({
                   >
                     {pkg.name}
                   </TextHoverCard>
-                  {pkgIndex < npmPackages.length - 1 && (
+                  {pkgIndex < visibleNpmPackages.length - 1 && (
                     <span className="text-[var(--muted)]">, </span>
                   )}
                 </span>
               );
             })}
+            {npmPackages.length > MAX_INLINE_OPEN_SOURCE && (
+              <>
+                <span className="text-[var(--muted)]">, </span>
+                <Link
+                  href="/projects?category=open-source"
+                  className="text-xs text-[var(--muted)] underline decoration-[var(--border)] underline-offset-2 transition hover:text-[var(--primary)] hover:decoration-[var(--primary)]"
+                >
+                  +{npmPackages.length - MAX_INLINE_OPEN_SOURCE} more
+                </Link>
+              </>
+            )}
           </span>
         </div>
         <div className="group flex items-center gap-2 sm:gap-3 py-1 text-[15px] text-[var(--muted)]">
@@ -146,7 +140,7 @@ export default function ProjectsSection({
               {vscodeExtensions.length > 1 ? "VS Code extensions" : "VS Code extension"}
             </span>
             <span className="text-[var(--muted)]"> - </span>
-            {vscodeExtensions.map((ext, extIndex) => {
+            {visibleVsCodeExtensions.map((ext, extIndex) => {
               const installs = vscodeInstalls[ext.id];
               const vsxDownloads = ext.openVsxHref ? openVsxDownloads[ext.openVsxHref] : undefined;
               return (
@@ -155,8 +149,6 @@ export default function ProjectsSection({
                     href={ext.href}
                     title={ext.name}
                     description={ext.description}
-                  
-                  
                     meta={
                       installs || ext.openVsxHref ? (
                         <span className="flex w-full flex-col gap-1">
@@ -193,40 +185,26 @@ export default function ProjectsSection({
                   >
                     {ext.name}
                   </TextHoverCard>
-                  {extIndex < vscodeExtensions.length - 1 && (
+                  {extIndex < visibleVsCodeExtensions.length - 1 && (
                     <span className="text-[var(--muted)]">, </span>
                   )}
                 </span>
               );
             })}
+            {vscodeExtensions.length > MAX_INLINE_OPEN_SOURCE && (
+              <>
+                <span className="text-[var(--muted)]">, </span>
+                <Link
+                  href="/projects?category=open-source"
+                  className="text-xs text-[var(--muted)] underline decoration-[var(--border)] underline-offset-2 transition hover:text-[var(--primary)] hover:decoration-[var(--primary)]"
+                >
+                  +{vscodeExtensions.length - MAX_INLINE_OPEN_SOURCE} more
+                </Link>
+              </>
+            )}
           </span>
         </div>
       </div>
-      {workItems.length > VISIBLE_COUNT && (
-        <div className="mt-1 flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setExpanded((v) => !v);
-              setHintDone(true);
-            }}
-            aria-expanded={expanded}
-            aria-label={expanded ? "Show fewer projects" : "Show more projects"}
-            className="inline-flex items-center justify-center p-1.5 text-[var(--muted)] transition hover:text-[var(--primary)]"
-          >
-            <ChevronsDown
-              size={18}
-              strokeWidth={2}
-              aria-hidden="true"
-              className={cn(
-                "transition-transform duration-300 cursor-pointer",
-                expanded && "rotate-180",
-                !expanded && !hintDone && "animate-expand-hint",
-              )}
-            />
-          </button>
-        </div>
-      )}
     </section>
   );
 }

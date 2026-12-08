@@ -1,7 +1,14 @@
+export type WorkCategory = "personal" | "client" | "company" | "experiment";
+
 export interface WorkItem {
   title: string;
   note: string;
   description: string;
+  category: WorkCategory;
+  featured?: boolean;
+  attribution?: string;
+  highlights?: string[];
+  stack?: string[];
   href?: string;
   image?: string;
   logo?: string;
