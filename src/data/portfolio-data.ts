@@ -138,7 +138,7 @@ export const writingItems: WritingItem[] = [
 export const experience: ExperienceItem[] = [
   {
     period: "Sep 2026 — Present",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     company: "Route2Uni International Group",
     href: "https://route2unigroup.com",
     logo: "/route2uni-logo.webp",
@@ -147,7 +147,7 @@ export const experience: ExperienceItem[] = [
     projects: [
       { name: "Dreams Care Homes HRM", logo: "/dreams-care-homes-logo.ico" , href: "https://www.dreamscarehomes.co.uk/"},
     ],
-    continuation: "Shaping technical decisions and shipping core features from design to production, collaborating closely with designers and backend engineers to build fast, maintainable interfaces.",
+    continuation: "Shaping technical decisions and shipping core product features end-to-end, from architecture and design through to production.",
   },
   {
     period: "Aug 2025 — Aug 2026",
