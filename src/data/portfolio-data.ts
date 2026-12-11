@@ -28,11 +28,10 @@ export const workItems: WorkItem[] = [
   },
    {
     title: "SimplePatro",
-    note: "Nepali calendar landing page",
+    note: "Minimal Nepali calendar",
     description:
       "Built the landing page for SimplePatro, an ad-free Nepali (Bikram Sambat) calendar with tithi and events, while working at BlackTech.",
     category: "company",
-    featured: true,
     attribution: "at BlackTech",
     highlights: [
       "Translated product messaging into a clean, responsive landing page showcasing the web, iOS, and Android apps.",
@@ -45,11 +44,11 @@ export const workItems: WorkItem[] = [
     title: "ScheduleMate AI",
     note: "AI scheduling assistant",
     description:
-      "Built end-to-end as a solo full-stack web application that plans and manages calendar events through natural language.",
+      "Built end-to-end as a full-stack web application that plans and manages calendar events through natural language.",
     category: "personal",
     featured: true,
     highlights: [
-      "Owned the entire product solo — frontend UI, backend APIs, and natural-language scheduling workflow.",
+      "Owned the entire product — frontend UI, backend APIs, and natural-language scheduling workflow.",
       "Designed a streamlined conversational interface for creating, organizing, and managing calendar events.",
     ],
     href: "https://schedulemateai.vercel.app/",
@@ -58,10 +57,11 @@ export const workItems: WorkItem[] = [
   },
   {
     title: "Nisan Education Hub",
-    note: "EPS-TOPIK Korean language institute",
+    note: "Korean language institute",
     description:
-      "Designed and built an SEO-optimized Next.js website solo for Nisan Education Hub Pvt. Ltd. (Salik Sir Korean) in Butwal.",
+      "Designed and built an SEO-optimized Next.js website for Nisan Education Hub Pvt. Ltd. (Salik Sir Korean) in Butwal.",
     category: "client",
+    featured: true,
     highlights: [
       "Built responsive course, lesson, and resource pages with clean navigation and mobile-first layouts.",
       "Implemented technical SEO, fast page loads, and clear inquiry flows for prospective students.",

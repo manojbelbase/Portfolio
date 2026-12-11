@@ -4,13 +4,13 @@ import SectionHeading from "./section-heading";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="mt-4 sm:mt-6 scroll-mt-6">
+    <section id="experience" className="mt-4 sm:mt-8 scroll-mt-6">
         <SectionHeading>Experience</SectionHeading>
-      <div className="space-y-3 sm:space-y-5">
+      <div className="space-y-5 sm:space-y-6">
         {experience.map((item) => (
           <article
             key={`${item.role}-${item.company}`}
-            className="grid min-w-0 gap-1.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-2"
+            className="grid min-w-0 gap-1.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4"
           >
             <div className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
               {item.period}
