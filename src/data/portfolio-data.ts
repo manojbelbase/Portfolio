@@ -72,7 +72,7 @@ export const workItems: WorkItem[] = [
   },
   {
     title: "Jiban Multi Agro",
-    note: "Agriculture ecommerce & services",
+    note: "Agriculture services",
     description:
       "Built end-to-end as a full-stack ecommerce and agricultural services platform for fruit saplings, field visits, soil testing, and farmer support.",
     category: "client",
@@ -83,6 +83,7 @@ export const workItems: WorkItem[] = [
     href: "https://www.jibanmultiagro.com.np/",
     image: "/jibanmultiagro-preview.webp",
     logo: "/jibanmultiagro-logo.ico",
+    featured: true,
   },
   {
     title: "CaseoPro",
