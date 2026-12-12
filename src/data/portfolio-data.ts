@@ -66,7 +66,7 @@ export const workItems: WorkItem[] = [
       "Built responsive course, lesson, and resource pages with clean navigation and mobile-first layouts.",
       "Implemented technical SEO, fast page loads, and clear inquiry flows for prospective students.",
     ],
-    href: "https://nisaneducationhub.vercel.app/",
+    href: "https://www.salikramadhikari.info.np/",
     image: "/nisaneducationhub.webp",
     logo: "/nisaneducationhub-logo.webp",
   },
