@@ -9,7 +9,7 @@ export default function SiteHeader() {
         <Link
           href="/"
           aria-label="Back to home"
-          className="inline-flex rounded-full transition-opacity hover:opacity-80"
+          className="site-logo relative inline-flex rounded-full transition-opacity hover:opacity-80"
         >
           <Image
             src="/logo.webp"
