@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
+import ChristmasTheme from "@/components/christmas-theme";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -57,7 +58,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full bg-[#0b0b0b] text-white">{children}</body>
+      <body className="min-h-full bg-[#0b0b0b] text-white">
+        <ChristmasTheme />
+        {children}
+      </body>
     </html>
   );
 }

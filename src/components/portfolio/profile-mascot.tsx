@@ -19,7 +19,9 @@ export function ProfileMascot() {
     const photo = anchor.closest("section")?.querySelector<HTMLElement>("[data-profile-photo]");
     const originalPhotoOpacity = photo?.style.opacity ?? "";
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce), (max-width: 767px)",
+    );
     const directionLayer = mascot.querySelector<HTMLElement>("button > span > span");
     if (directionLayer && !reducedMotion.matches) {
       directionLayer.style.backgroundPosition = "100% 0%";
@@ -27,9 +29,9 @@ export function ProfileMascot() {
     const greetingTimer = window.setTimeout(() => {
       if (directionLayer) directionLayer.style.backgroundPosition = "50% 50%";
       if (!manualPosition && !drag) {
-        mascot.querySelector<HTMLButtonElement>("button")?.click();
         if (greetingRef.current) greetingRef.current.style.opacity = "1";
         if (!reducedMotion.matches) {
+          mascot.querySelector<HTMLButtonElement>("button")?.click();
           hand?.animate(
             [
               { transform: "rotate(0deg)" },
@@ -198,15 +200,16 @@ export function ProfileMascot() {
       <div
         ref={mascotRef}
         title="Drag to move · Arrow keys move · Home resets position"
-        className="relative z-40 size-12 touch-none select-none transition-[left,top] duration-150 ease-out motion-reduce:transition-none sm:size-[72px]"
+        className="relative z-40 size-12 touch-none select-none transition-none duration-150 ease-out md:transition-[left,top] motion-reduce:transition-none sm:size-[72px]"
       >
         <div ref={walkingRef} className="size-full origin-bottom">
         <span
           ref={greetingRef}
           aria-hidden="true"
-          className="pointer-events-none absolute -top-7 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs font-medium text-[var(--foreground)] opacity-0 shadow-sm"
+          className="pointer-events-none absolute -top-7 right-0 flex items-center gap-1 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs font-medium text-[var(--foreground)] opacity-0 shadow-sm md:left-0 md:right-auto"
         >
-          Hi!
+          <span className="mascot-greeting-default">Hi!</span>
+          <span className="mascot-greeting-christmas">Merry Christmas!</span>
           <span ref={handRef} className="inline-block origin-bottom text-base leading-none">👋</span>
         </span>
         <Mascot

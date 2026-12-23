@@ -144,3 +144,81 @@ select {
     animation: none;
   }
 }
+
+/* Seasonal elements only mount December 1–25; the base palette stays intact. */
+.christmas-decorations {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.mascot-greeting-christmas { display: none; }
+html:has(.christmas-decorations) .mascot-greeting-default { display: none; }
+html:has(.christmas-decorations) .mascot-greeting-christmas { display: inline; }
+
+.christmas-snow { position: absolute; inset: 0; }
+
+.christmas-flake {
+  position: absolute;
+  top: -10px;
+  left: var(--flake-left);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #e7edf2;
+  opacity: 0;
+  animation: christmas-snowfall var(--flake-duration) var(--flake-delay) linear infinite;
+}
+
+.christmas-snow[data-paused="true"] { visibility: hidden; }
+.christmas-snow[data-paused="true"] .christmas-flake { animation-play-state: paused; }
+
+@keyframes christmas-snowfall {
+  0% { opacity: 0; transform: translate3d(0, -10px, 0); }
+  10%, 85% { opacity: 0.45; }
+  100% { opacity: 0; transform: translate3d(var(--flake-drift), calc(100dvh + 20px), 0); }
+}
+
+.christmas-snow-toggle {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 46;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.christmas-snow-toggle:hover { color: var(--foreground); border-color: var(--primary); }
+.christmas-snow-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* A little Santa hat, without altering the logo artwork. */
+html:has(.christmas-decorations) .site-logo::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: -3px;
+  width: 25px;
+  height: 23px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M5 21Q11 0 22 3Q29 6 28 13L23 13Q22 7 19 9L23 21Z' fill='%23ce514f'/%3E%3Crect x='3' y='19' width='23' height='7' rx='3.5' fill='%23fff4e1'/%3E%3Ccircle cx='27' cy='13' r='4' fill='%23fff4e1'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+html:not(.dark) .christmas-flake { background: #77988e; }
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .christmas-snow,
+  .christmas-snow-toggle { display: none; }
+  .christmas-flake { animation: none; }
+}
